@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">Mark Student Attendance</h3>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <form id="markAttendanceForm"
+              method="POST"
+              action="{% url 'mark_attendance' %}">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Select Student</label>
+
+                <select name="student" class="form-select" required>
+                    <option value="">-- Select Student --</option>
+
+                    {% for student in students %}
+                        <option value="{{ student.id }}">
+                            {{ student.student_name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Attendance Date</label>
+
+                <input type="date"
+                       name="date"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Attendance Status</label>
+
+                <select name="status" class="form-select" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Attendance
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header">
+        <h5 class="mb-0">Attendance Records</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTableContainer">
+                    {% include 'attendance_table.html' %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

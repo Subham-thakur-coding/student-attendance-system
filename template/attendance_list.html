@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Attendance List{% endblock %}
+
+{% block content %}
+
+<h3 class="mb-4">Attendance List</h3>
+
+<!-- Attendance Statistics -->
+<div class="row mb-4">
+
+    <div class="col-md-3 mb-2">
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total Records</h6>
+                <h3>{{ total_attendance }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-2">
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Present</h6>
+                <h3 class="text-success">{{ total_present }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-2">
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Absent</h6>
+                <h3 class="text-danger">{{ total_absent }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-2">
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Present Percentage</h6>
+                <h3 class="text-primary">{{ percentage|floatformat:2 }}%</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Search and Filter -->
+<div class="card shadow mb-4">
+    <div class="card-body">
+
+        <form method="GET">
+            <div class="row align-items-end">
+
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Search Student</label>
+
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Enter student name"
+                           value="{{ search }}">
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Filter by Date</label>
+
+                    <input type="date"
+                           name="date"
+                           class="form-control"
+                           value="{{ selected_date }}">
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <button type="submit" class="btn btn-primary">
+                        Apply Filter
+                    </button>
+
+                    <a href="{% url 'attendance_list' %}"
+                       class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- Attendance Table -->
+<div class="card shadow">
+    <div class="card-header">
+        <h5 class="mb-0">Attendance Records</h5>
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTableContainer">
+                    {% include 'attendance_table.html' %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
